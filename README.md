@@ -173,9 +173,9 @@ python3 -m unittest discover -s tests -v
 
 ## 📜 License & Attribution
 
-- **Code:** Released under the [Apache License 2.0](LICENSE) — **SPS / FREEVIDEO Generation using AI**.
-- **Upstream Attribution:** Built with full respect and attribution to [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (Apache-2.0) and [OpenVDN / Video DeltaNet](https://openvdn.github.io/). See [`NOTICE`](NOTICE) and [`docs/REA_ANALYSIS.md`](docs/REA_ANALYSIS.md).
-- **Model Weights:** When bridged to a local FreeVideo runtime, MiniMax H3 weights remain governed by the [MiniMax H3 Community License](https://huggingface.co/OpenVDN/vdn-minimax-h3-edge/blob/main/LICENSE).
+- **Code:** 100% clean-room Python authored by **SPS**, released under the [Apache License 2.0](LICENSE) — zero copied upstream source files, binaries, fonts, or weights.
+- **Upstream Attribution & Non-Affiliation (Apache-2.0 §6):** Designed as an independent multi-agent bridge and studio companion for [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (Apache-2.0) and [OpenVDN / Video DeltaNet](https://openvdn.github.io/). Not affiliated with or endorsed by FlashML-org, OpenVDN, or MiniMax. See [`NOTICE`](NOTICE) and [`docs/REA_ANALYSIS.md`](docs/REA_ANALYSIS.md).
+- **Model Weights:** No model weights are distributed in this repository. When bridged to your own local FreeVideo runtime, MiniMax H3 weights remain governed by the [MiniMax H3 Community License](https://huggingface.co/OpenVDN/vdn-minimax-h3-edge/blob/main/LICENSE).
 
 ---
 

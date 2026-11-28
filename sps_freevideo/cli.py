@@ -19,16 +19,19 @@ from .server import create_server
 
 
 def build_parser() -> argparse.ArgumentParser:
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--workspace", type=Path, default=None, help="Directory for storyboard job artifacts")
+
     parser = argparse.ArgumentParser(
         prog="sps-freevideo",
         description=f"{__brand__} v{__version__} — Universal Multi-Agent AI Video Studio",
+        parents=[common],
     )
-    parser.add_argument("--workspace", type=Path, default=None, help="Directory for storyboard job artifacts")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("status", help="Show studio readiness, hardware, and supported agents")
+    sub.add_parser("status", parents=[common], help="Show studio readiness, hardware, and supported agents")
 
-    p_gate = sub.add_parser("gate", help="Run the Pre-Flight Decision Gate")
+    p_gate = sub.add_parser("gate", parents=[common], help="Run the Pre-Flight Decision Gate")
     p_gate.add_argument("topic")
     p_gate.add_argument("--length-tier", default="short", choices=["short", "medium", "long", "custom"])
     p_gate.add_argument("--seconds", type=float, default=None)
@@ -56,7 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lint = sub.add_parser("lint", help="Lint an H3 prompt file (- for stdin)")
     p_lint.add_argument("file")
 
-    p_gen = sub.add_parser("generate", help="Run gate + planner + compiler + submit storyboard job")
+    p_gen = sub.add_parser("generate", parents=[common], help="Run gate + planner + compiler + submit storyboard job")
     p_gen.add_argument("topic")
     p_gen.add_argument("--length-tier", default="short")
     p_gen.add_argument("--seconds", type=float, default=None)
@@ -65,13 +68,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--style", default="cinematic")
     p_gen.add_argument("--language", default="English")
 
-    sub.add_parser("jobs", help="List submitted jobs")
-    p_cancel = sub.add_parser("cancel", help="Cancel a job by ID")
+    sub.add_parser("jobs", parents=[common], help="List submitted jobs")
+    p_cancel = sub.add_parser("cancel", parents=[common], help="Cancel a job by ID")
     p_cancel.add_argument("id")
 
-    sub.add_parser("mcp", help="Run stdio JSON-RPC 2.0 MCP server")
+    sub.add_parser("mcp", parents=[common], help="Run stdio JSON-RPC 2.0 MCP server")
 
-    p_srv = sub.add_parser("serve", help="Run HTTP REST + OpenAPI 3.1 gateway")
+    p_srv = sub.add_parser("serve", parents=[common], help="Run HTTP REST + OpenAPI 3.1 gateway")
     p_srv.add_argument("--host", default="127.0.0.1")
     p_srv.add_argument("--port", type=int, default=8787)
     p_srv.add_argument("--token", default=None)

@@ -3,11 +3,17 @@ Copyright 2026 SPS (SPS/FREEVIDEO Generation using AI).
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This project builds upon and bridges architectural specifications from:
-  FlashML-org/FreeVideo (https://github.com/FlashML-org/FreeVideo)
-  Copyright 2026 FreeVideo contributors, licensed under Apache-2.0.
+This is an independent, clean-room Python project written from scratch by SPS.
+It does NOT copy, bundle, or redistribute source code, binaries, fonts, or model
+weights from FlashML-org/FreeVideo, ComfyUI, or MiniMax.
 
-When connected to a local FreeVideo VDN-H3 runtime, underlying model weights
+Trademark & Non-Affiliation Notice (Apache-2.0 Section 6):
+  "FreeVideo" is the project name of FlashML-org/FreeVideo (https://github.com/FlashML-org/FreeVideo,
+  Copyright 2026 FreeVideo contributors, Apache-2.0). "MiniMax H3" is a trademark of MiniMax.
+  SPS / FREEVIDEO Generation using AI is an independent community studio and bridge; it is NOT
+  affiliated with, sponsored by, or endorsed by FlashML-org, OpenVDN, or MiniMax.
+
+When connected to a user's own local FreeVideo runtime, underlying model weights
 retain their upstream license:
   MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax.
   https://huggingface.co/OpenVDN/vdn-minimax-h3-edge/blob/main/LICENSE
