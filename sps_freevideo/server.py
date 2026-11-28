@@ -27,6 +27,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import __brand__, __version__
 from .compliance import ComplianceError
+from .dashboard import render_dashboard_html
 from .engine import StudioEngine
 from .gate import build_gate_decision
 from .planner import plan_execution
@@ -311,9 +312,35 @@ def make_handler(engine: StudioEngine, token: str | None, server_url: str):
                 self.send_header(k, v)
             self.end_headers()
 
+        def _send_html(self, code: int, html: str) -> None:
+            body = html.encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.end_headers()
+            self.wfile.write(body)
+
         def do_GET(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
             path = parsed.path
+            if path in ("/", "/index.html"):
+                self._send_html(HTTPStatus.OK, render_dashboard_html())
+                return
+            if path in ("/assets/sps-studio-icon.jpg", "/assets/sps-hero-banner.jpg"):
+                asset_file = Path(__file__).resolve().parent.parent / "docs" / path.lstrip("/")
+                if asset_file.is_file():
+                    data = asset_file.read_bytes()
+                    self.send_response(HTTPStatus.OK)
+                    self.send_header("Content-Type", "image/jpeg")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "asset_not_found"})
+                return
             if path == "/health":
                 self._send_json(HTTPStatus.OK, {"ok": True, "brand": __brand__, "version": __version__})
                 return

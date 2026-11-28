@@ -1,7 +1,7 @@
 {
   "id": "sps-freevideo",
   "name": "SPS AI Video Studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "Apache-2.0",
   "description": "Local-first multi-agent AI video generation studio & FreeVideo VDN-H3 bridge.",
   "entrypoint": {

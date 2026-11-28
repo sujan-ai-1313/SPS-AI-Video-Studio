@@ -188,6 +188,23 @@ class TestHTTPGatewayAndStressQC(unittest.TestCase):
         with urllib.request.urlopen(req, timeout=5) as resp:
             return resp.status, dict(resp.headers), json.loads(resp.read().decode("utf-8"))
 
+    def test_dashboard_homepage_served(self) -> None:
+        req = urllib.request.Request(f"{self.base_url}/", method="GET")
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertIn("text/html", resp.headers.get("Content-Type", ""))
+            self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
+            html = resp.read().decode("utf-8")
+            self.assertIn("SPS AI Video Studio", html)
+            self.assertIn("/v1/plan", html)
+            self.assertIn("/v1/lint-prompt", html)
+
+        icon_req = urllib.request.Request(f"{self.base_url}/assets/sps-studio-icon.jpg", method="GET")
+        with urllib.request.urlopen(icon_req, timeout=5) as icon_resp:
+            self.assertEqual(icon_resp.status, 200)
+            self.assertEqual(icon_resp.headers.get("Content-Type"), "image/jpeg")
+            self.assertGreater(len(icon_resp.read()), 1000)
+
     def test_openapi_health_auth_and_cors(self) -> None:
         code, _, health = self._req("/health", auth=False)
         self.assertEqual(code, 200)

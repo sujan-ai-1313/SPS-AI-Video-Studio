@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="docs/assets/sps-hero-banner.jpg" alt="SPS AI Video Studio — One Local Studio, Every AI Agent, Zero Cloud Fees" width="100%" />
+
+<br />
+
 # 🎬 SPS AI Video Studio
 
 ### **Independent Multi-Agent AI Video Production Platform**
@@ -58,7 +62,10 @@ python3 -m sps_freevideo.cli plan --vram-gib 16 --ram-gib 24 --backend metal --a
 python3 -m sps_freevideo.cli generate "A lone astronaut discovers a neon coral reef under Europa's ice" \
   --aspect 9:16 --style cinematic --seconds 15
 
-# 4. Generate configs for ALL AI agents in one command
+# 4. Launch the Built-in Interactive Web Playground + OpenAPI 3.1 Gateway (http://127.0.0.1:8787)
+python3 -m sps_freevideo.cli serve --host 127.0.0.1 --port 8787
+
+# 5. Generate configs for ALL AI agents in one command
 python3 -m sps_freevideo.cli install-agents --all --out ./agents
 ```
 

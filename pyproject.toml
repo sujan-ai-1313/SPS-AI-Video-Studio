@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sps-freevideo"
-version = "1.0.0"
+version = "1.0.1"
 description = "SPS AI Video Studio — Independent Multi-Agent AI Video Production Platform (Compatible with FlashML-org/FreeVideo VDN-H3) for Claude, Gemini, ChatGPT, Grok, Hermes, OpenClaw & more"
 readme = "README.md"
 license = { text = "Apache-2.0" }
