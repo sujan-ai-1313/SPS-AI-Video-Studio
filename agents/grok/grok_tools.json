@@ -307,7 +307,7 @@
       "type": "function",
       "function": {
         "name": "sps_jobs",
-        "description": "List submitted SPS/FREEVIDEO jobs, optionally filtered by status.",
+        "description": "List submitted SPS AI Video Studio jobs, optionally filtered by status.",
         "parameters": {
           "type": "object",
           "properties": {

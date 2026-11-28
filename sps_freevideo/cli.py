@@ -1,4 +1,4 @@
-"""Unified CLI for SPS/FREEVIDEO Generation using AI."""
+"""Unified CLI for SPS AI Video Studio."""
 
 from __future__ import annotations
 

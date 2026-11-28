@@ -1,4 +1,4 @@
-"""Stdio JSON-RPC 2.0 MCP Server for SPS/FREEVIDEO.
+"""Stdio JSON-RPC 2.0 MCP Server for SPS AI Video Studio.
 
 Works natively with:
   - Claude Code & Claude Desktop
@@ -23,7 +23,7 @@ from .prompt_compiler import compile_h3_prompt, lint_h3_prompt
 PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 
 MCP_INSTRUCTIONS = (
-    "SPS/FREEVIDEO Generation using AI — Universal local AI video studio & FreeVideo bridge. "
+    "SPS AI Video Studio — Independent Multi-Agent AI Video Production Platform compatible with FlashML-org/FreeVideo (VDN-H3). "
     "Call sps_status first, lock parameters with sps_gate, verify GPU/RAM residency with sps_plan, "
     "compile and lint 6-section H3 prompts with sps_compile_prompt / sps_lint_prompt, "
     "and submit jobs with sps_generate."
@@ -36,7 +36,7 @@ def tool_definitions() -> list[dict[str, Any]]:
     return [
         {
             "name": "sps_status",
-            "title": "SPS/FREEVIDEO Studio Status",
+            "title": "SPS AI Video Studio Status",
             "description": "Check hardware capabilities, bridge connectivity, supported agents, and job queue status.",
             "annotations": read_hint,
             "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
@@ -137,7 +137,7 @@ def tool_definitions() -> list[dict[str, Any]]:
         {
             "name": "sps_jobs",
             "title": "List Studio Jobs",
-            "description": "List submitted SPS/FREEVIDEO jobs, optionally filtered by status.",
+            "description": "List submitted SPS AI Video Studio jobs, optionally filtered by status.",
             "annotations": read_hint,
             "inputSchema": {
                 "type": "object",
@@ -237,7 +237,7 @@ class MCPServer:
                         "content": {
                             "type": "text",
                             "text": (
-                                f"Produce a viral 9:16 short about '{topic}' in '{style}' style using SPS/FREEVIDEO:\n"
+                                f"Produce a viral 9:16 short about '{topic}' in '{style}' style using SPS AI Video Studio:\n"
                                 "1. Call sps_status.\n"
                                 "2. Call sps_gate to lock length, format, and style.\n"
                                 "3. Call sps_plan to verify hardware residency and runtime estimate.\n"

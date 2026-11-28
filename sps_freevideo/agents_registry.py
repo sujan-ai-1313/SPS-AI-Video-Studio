@@ -33,7 +33,7 @@ SUPPORTED_TARGETS = (
 
 
 def openai_compatible_tools() -> list[dict[str, Any]]:
-    """Export all SPS/FREEVIDEO tools in OpenAI / Grok / Hermes function-calling format."""
+    """Export all SPS AI Video Studio tools in OpenAI / Grok / Hermes function-calling format."""
     return [
         {
             "type": "function",
@@ -75,12 +75,15 @@ def skill_markdown(agent_name: str = "Universal AI Agents") -> str:
     return f"""---
 name: sps-freevideo
 description: >-
-  SPS/FREEVIDEO Generation using AI ({agent_name}). Plan hardware-adaptive local VDN-H3 video
-  generations, run the Interactive Pre-Flight Decision Gate, compile & lint 6-section H3 screenplays,
-  and submit jobs via MCP, OpenAPI HTTP gateway, or CLI.
+  SPS AI Video Studio ({agent_name}) — Independent Multi-Agent AI Video Production Platform
+  compatible with FlashML-org/FreeVideo (VDN-H3). Plan hardware-adaptive local video generations,
+  run the Interactive Pre-Flight Decision Gate, compile & lint 6-section H3 screenplays, and
+  submit jobs via MCP, OpenAPI HTTP gateway, or CLI.
 ---
 
-# SPS / FREEVIDEO — Generation using AI ({agent_name})
+# SPS AI Video Studio ({agent_name})
+
+*Independent Multi-Agent AI Video Production Platform — Compatible with FlashML-org/FreeVideo (VDN-H3).*
 
 ## Mandatory Workflow
 1. **Check Studio Status:** Call `sps_status` (or `GET /v1/status`).

@@ -1,4 +1,4 @@
-"""Local HTTP REST + OpenAPI 3.1 Gateway for SPS/FREEVIDEO.
+"""Local HTTP REST + OpenAPI 3.1 Gateway for SPS AI Video Studio.
 
 Designed for browser and cloud AI agents that speak OpenAPI / REST tool calls:
   - ChatGPT Custom GPT Actions (/openapi.json)
@@ -58,7 +58,7 @@ def build_openapi_spec(server_url: str = "http://127.0.0.1:8787") -> dict[str, A
             ),
             "license": {"name": "Apache-2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0"},
         },
-        "servers": [{"url": server_url, "description": "Local SPS/FREEVIDEO Gateway"}],
+        "servers": [{"url": server_url, "description": "Local SPS AI Video Studio Gateway"}],
         "components": {
             "securitySchemes": {
                 "bearerAuth": {"type": "http", "scheme": "bearer"}

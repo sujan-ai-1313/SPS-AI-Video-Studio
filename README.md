@@ -1,9 +1,9 @@
 <div align="center">
 
-# 🎬 SPS AI Video Studio (`SPS-AI-Video-Studio`)
+# 🎬 SPS AI Video Studio
 
-### **One Local AI Video Studio. Every AI Agent. Zero Cloud Video Fees.**
-*An independent SPS multi-agent studio & bridge for [FreeVideo](https://github.com/FlashML-org/FreeVideo) (VDN-H3).*
+### **Independent Multi-Agent AI Video Production Platform**
+*Compatible with [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (VDN-H3) · Zero Cloud Video Fees.*
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
@@ -15,17 +15,17 @@
 **Turn Claude, Gemini, ChatGPT, Grok, Hermes, OpenClaw, Cursor, and Codex into a local-first AI film director.**  
 Built by **SPS** on top of the open-source [FreeVideo](https://github.com/FlashML-org/FreeVideo) VDN-H3 architecture — supercharged with a **Universal Multi-Agent Gateway**, **Pre-Flight Decision Gate**, **6-Section H3 Screenplay Compiler + 5-Fault Linter**, and **Zero-GPU Storyboard Mode**.
 
-[Quick Start](#-60-second-quick-start) · [Connect Your Agent](#-universal-multi-agent-support) · [Architecture](#-architecture) · [Why SPS/FREEVIDEO](#-why-spsfreevideo) · [REA Analysis](docs/REA_ANALYSIS.md) · [Stress & QC Tests](#-verified-stress--qc-benchmarks)
+[Quick Start](#-60-second-quick-start) · [Connect Your Agent](#-universal-multi-agent-support) · [Architecture](#-architecture) · [Why SPS AI Video Studio](#-why-sps-ai-video-studio) · [REA Analysis](docs/REA_ANALYSIS.md) · [Model Compliance](MODEL_COMPLIANCE.md) · [Stress & QC Tests](#-verified-stress--qc-benchmarks)
 
 </div>
 
 ---
 
-## 🔥 Why SPS/FREEVIDEO?
+## 🔥 Why SPS AI Video Studio?
 
-Most local AI video engines lock you into one UI, one GPU, or one coding assistant. **SPS / FREEVIDEO Generation using AI** breaks every wall:
+Most local AI video engines lock you into one UI, one GPU, or one coding assistant. **SPS AI Video Studio** breaks every wall:
 
-| Capability | Upstream FreeVideo | **SPS / FREEVIDEO (This Repo)** |
+| Capability | Upstream FreeVideo | **SPS AI Video Studio (This Repo)** |
 |---|:---:|:---:|
 | **Claude Code & Claude Desktop (MCP)** | ✅ | ✅ **Native MCP + `SKILL.md`** |
 | **Gemini CLI & Google Antigravity** | ⚠️ Partial | ✅ **Native `.agents/skills/` + MCP** |
@@ -62,7 +62,7 @@ python3 -m sps_freevideo.cli generate "A lone astronaut discovers a neon coral r
 python3 -m sps_freevideo.cli install-agents --all --out ./agents
 ```
 
-> **Live GPU Mode:** Have [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) running locally? Set `FREEVIDEO_URL=http://127.0.0.1:8188` and `FREEVIDEO_TOKEN_FILE=/path/to/FreeVideo/agent/token` — SPS/FREEVIDEO automatically detects and bridges to your live VDN-H3 GPU!
+> **Live GPU Mode:** Have [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) running locally? Set `FREEVIDEO_URL=http://127.0.0.1:8188` and `FREEVIDEO_TOKEN_FILE=/path/to/FreeVideo/agent/token` — **SPS AI Video Studio** automatically detects and bridges to your live VDN-H3 GPU! *(Note: MiniMax H3 generation is governed by [`LICENSE-MINIMAX-H3.txt`](LICENSE-MINIMAX-H3.txt) — see [`MODEL_COMPLIANCE.md`](MODEL_COMPLIANCE.md).)*
 
 ---
 
@@ -121,7 +121,7 @@ flowchart LR
         CR["Cursor / Codex"]
     end
 
-    subgraph Gateways["SPS/FREEVIDEO Gateways"]
+    subgraph Gateways["SPS AI Video Studio Gateways"]
         MCP["Stdio MCP Server\n(JSON-RPC 2.0)"]
         HTTP["HTTP REST + OpenAPI 3.1\n(Bearer + CORS Guard)"]
     end
@@ -172,11 +172,11 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## 📜 License & Attribution
+## 📜 License, Attribution & Model Compliance
 
-- **Code:** 100% clean-room Python authored by **SPS**, released under the [Apache License 2.0](LICENSE) — zero copied upstream source files, binaries, fonts, or weights.
-- **Upstream Attribution & Non-Affiliation (Apache-2.0 §6):** Designed as an independent multi-agent bridge and studio companion for [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (Apache-2.0) and [OpenVDN / Video DeltaNet](https://openvdn.github.io/). Not affiliated with or endorsed by FlashML-org, OpenVDN, or MiniMax. See [`NOTICE`](NOTICE) and [`docs/REA_ANALYSIS.md`](docs/REA_ANALYSIS.md).
-- **Model Weights:** No model weights are distributed in this repository. When bridged to your own local FreeVideo runtime, MiniMax H3 weights remain governed by the [MiniMax H3 Community License](https://huggingface.co/OpenVDN/vdn-minimax-h3-edge/blob/main/LICENSE).
+- **Code:** Independently implemented Python project developed by **SPS**, released under the [Apache License 2.0](LICENSE). It integrates with FlashML-org/FreeVideo through its supported interfaces and does not redistribute upstream source code, binaries, or model weights.
+- **Upstream Attribution & Non-Affiliation (Apache-2.0 §6):** Compatible with [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (Apache-2.0) and [OpenVDN / Video DeltaNet](https://openvdn.github.io/). Not affiliated with, sponsored by, or endorsed by FlashML-org, OpenVDN, or MiniMax. See [`NOTICE`](NOTICE) and [`docs/REA_ANALYSIS.md`](docs/REA_ANALYSIS.md).
+- **MiniMax H3 Model License & Downstream Compliance:** No model weights are distributed in this repository. When bridged to a local FreeVideo runtime, MiniMax H3 / VDN-H3 usage and any downstream products or services are governed by the full **[MiniMax H3 Community License Agreement](LICENSE-MINIMAX-H3.txt)** (including territorial exclusions for the US, UK, EU, and South Korea, commercial UI attribution, $20M annual revenue authorization threshold, and safety/reporting obligations). See [`MODEL_COMPLIANCE.md`](MODEL_COMPLIANCE.md) for the compliance summary.
 
 ---
 

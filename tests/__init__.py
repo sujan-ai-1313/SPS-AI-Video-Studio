@@ -1,1 +1,1 @@
-"""SPS/FREEVIDEO test suite."""
+"""SPS AI Video Studio test suite."""

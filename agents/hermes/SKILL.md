@@ -1,12 +1,15 @@
 ---
 name: sps-freevideo
 description: >-
-  SPS/FREEVIDEO Generation using AI (Hermes Agent (Nous Research)). Plan hardware-adaptive local VDN-H3 video
-  generations, run the Interactive Pre-Flight Decision Gate, compile & lint 6-section H3 screenplays,
-  and submit jobs via MCP, OpenAPI HTTP gateway, or CLI.
+  SPS AI Video Studio (Hermes Agent (Nous Research)) — Independent Multi-Agent AI Video Production Platform
+  compatible with FlashML-org/FreeVideo (VDN-H3). Plan hardware-adaptive local video generations,
+  run the Interactive Pre-Flight Decision Gate, compile & lint 6-section H3 screenplays, and
+  submit jobs via MCP, OpenAPI HTTP gateway, or CLI.
 ---
 
-# SPS / FREEVIDEO — Generation using AI (Hermes Agent (Nous Research))
+# SPS AI Video Studio (Hermes Agent (Nous Research))
+
+*Independent Multi-Agent AI Video Production Platform — Compatible with FlashML-org/FreeVideo (VDN-H3).*
 
 ## Mandatory Workflow
 1. **Check Studio Status:** Call `sps_status` (or `GET /v1/status`).

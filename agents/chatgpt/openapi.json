@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "SPS/FREEVIDEO Generation using AI",
+    "title": "SPS AI Video Studio",
     "version": "1.0.0",
     "description": "Universal Multi-Agent AI Video Generation Studio & Hardware-Adaptive VDN-H3 Bridge. Accessible from ChatGPT, Claude, Gemini, Grok, Hermes, OpenClaw, Cursor, and Codex.",
     "license": {
@@ -12,7 +12,7 @@
   "servers": [
     {
       "url": "http://127.0.0.1:8787",
-      "description": "Local SPS/FREEVIDEO Gateway"
+      "description": "Local SPS AI Video Studio Gateway"
     }
   ],
   "components": {

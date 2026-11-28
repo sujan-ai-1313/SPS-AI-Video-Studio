@@ -1,4 +1,4 @@
-"""SPS/FREEVIDEO Dual-Mode Execution Engine.
+"""SPS AI Video Studio Dual-Mode Execution Engine.
 
 Supports:
   1. Live FreeVideo Bridge: forwards generation jobs to a running local
@@ -98,7 +98,7 @@ class FreeVideoBridge:
 
 
 class StudioEngine:
-    """Thread-safe SPS/FREEVIDEO orchestration engine."""
+    """Thread-safe SPS AI Video Studio orchestration engine."""
 
     def __init__(
         self,

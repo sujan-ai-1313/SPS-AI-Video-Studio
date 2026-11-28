@@ -1,5 +1,5 @@
 """Comprehensive Unit, Protocol, Security, Multi-Agent QC, and Stress Test Suite
-for SPS/FREEVIDEO Generation using AI.
+for SPS AI Video Studio.
 """
 
 from __future__ import annotations
@@ -133,7 +133,7 @@ class TestMCPProtocolQC(unittest.TestCase):
             self.assertEqual(len(responses[2]["result"]["tools"]), 8)
             self.assertTrue(responses[3]["result"]["structuredContent"]["ready"])
             self.assertEqual(responses[4]["result"]["structuredContent"]["status"], "completed")
-            self.assertIn("SPS/FREEVIDEO", responses[5]["result"]["messages"][0]["content"]["text"])
+            self.assertIn("SPS AI Video Studio", responses[5]["result"]["messages"][0]["content"]["text"])
             self.assertEqual(responses[6]["error"]["code"], -32601)
             self.assertEqual(responses[7]["error"]["code"], -32700)
 
@@ -154,7 +154,7 @@ class TestMultiAgentManifestsQC(unittest.TestCase):
                         parsed = json.loads(content)
                         self.assertIsInstance(parsed, dict)
                     elif p.suffix == ".md":
-                        self.assertIn("SPS / FREEVIDEO", content)
+                        self.assertIn("SPS AI Video Studio", content)
 
 
 class TestHTTPGatewayAndStressQC(unittest.TestCase):

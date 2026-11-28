@@ -1,19 +1,23 @@
-SPS / FREEVIDEO — Generation using AI
-Copyright 2026 SPS (SPS/FREEVIDEO Generation using AI).
+SPS AI Video Studio
+Copyright 2026 SPS.
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This is an independent, clean-room Python project written from scratch by SPS.
-It does NOT copy, bundle, or redistribute source code, binaries, fonts, or model
-weights from FlashML-org/FreeVideo, ComfyUI, or MiniMax.
+Independently implemented Python project developed by SPS. It integrates with
+FlashML-org/FreeVideo through its supported interfaces and does not redistribute
+upstream source code, binaries, or model weights.
 
 Trademark & Non-Affiliation Notice (Apache-2.0 Section 6):
-  "FreeVideo" is the project name of FlashML-org/FreeVideo (https://github.com/FlashML-org/FreeVideo,
-  Copyright 2026 FreeVideo contributors, Apache-2.0). "MiniMax H3" is a trademark of MiniMax.
-  SPS / FREEVIDEO Generation using AI is an independent community studio and bridge; it is NOT
-  affiliated with, sponsored by, or endorsed by FlashML-org, OpenVDN, or MiniMax.
+  "FreeVideo" is the project name of FlashML-org/FreeVideo
+  (https://github.com/FlashML-org/FreeVideo, Copyright 2026 FreeVideo contributors,
+  Apache-2.0). "MiniMax H3" is a trademark of MiniMax.
+  SPS AI Video Studio is an independent multi-agent AI video production platform
+  compatible with FlashML-org/FreeVideo (VDN-H3); it is NOT affiliated with,
+  sponsored by, or endorsed by FlashML-org, OpenVDN, or MiniMax.
 
-When connected to a user's own local FreeVideo runtime, underlying model weights
-retain their upstream license:
-  MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax.
-  https://huggingface.co/OpenVDN/vdn-minimax-h3-edge/blob/main/LICENSE
+Downstream Model License Notice:
+  No model weights are distributed in this repository. When connected to a user's
+  own local FreeVideo runtime, MiniMax H3 / VDN-H3 model weights remain governed
+  by the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All
+  Rights Reserved. A complete copy of that agreement is included in
+  LICENSE-MINIMAX-H3.txt (and summarized in MODEL_COMPLIANCE.md).

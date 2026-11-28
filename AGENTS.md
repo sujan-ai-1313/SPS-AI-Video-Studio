@@ -1,4 +1,6 @@
-# AGENTS.md — SPS / FREEVIDEO Generation using AI
+# AGENTS.md — SPS AI Video Studio
+
+*Independent Multi-Agent AI Video Production Platform — Compatible with FlashML-org/FreeVideo (VDN-H3).*
 
 This repository is natively structured for autonomous AI agents (**Claude, Gemini, ChatGPT, Grok, Hermes, OpenClaw, Cursor, Codex, Antigravity, Windsurf, Cline, and Roo Code**).
 
@@ -14,3 +16,4 @@ This repository is natively structured for autonomous AI agents (**Claude, Gemin
 3. Compute hardware residency & ETA via `sps_plan`.
 4. Compile & lint 6-section H3 prompts via `sps_compile_prompt` / `sps_lint_prompt` (zero negation words, valid `[Shot N]` cuts).
 5. Submit via `sps_generate` and monitor via `sps_jobs`.
+6. When bridging live MiniMax H3 generation, observe all downstream terms in `LICENSE-MINIMAX-H3.txt` and `MODEL_COMPLIANCE.md`.

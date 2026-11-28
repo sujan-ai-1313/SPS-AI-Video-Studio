@@ -24,9 +24,9 @@ Per the `reverse-engineer-anything` skill protocol:
 
 ---
 
-## 3. Gaps Identified → Solved by **SPS / FREEVIDEO**
+## 3. Gaps Identified → Solved by **SPS AI Video Studio**
 
-| Gap in Upstream FreeVideo | How **SPS / FREEVIDEO Generation using AI** Solves It |
+| Gap in Upstream FreeVideo | How **SPS AI Video Studio** Solves It |
 |---|---|
 | **Limited Agent Reach:** Only ships stdio MCP + 2 skill folders (`agents`, `claude`). No native support for ChatGPT, Grok, Hermes, or OpenClaw. | **Universal Multi-Agent Suite:** Ships native configs, OpenAPI 3.1 specs, function-calling schemas, plugins, and `SKILL.md` for **Claude, Gemini, ChatGPT, Grok, Hermes, OpenClaw, Cursor, and Codex** (`install-agents --all`). |
 | **No Browser/Cloud Agent Bridge:** Local API blocks CORS and requires reading a local disk token. | **Dual Gateway (`mcp` + `serve`):** Stdio MCP for local IDE/CLI agents + CORS-allowlisted, Bearer-authenticated HTTP/OpenAPI 3.1 gateway for cloud/web agents. |
