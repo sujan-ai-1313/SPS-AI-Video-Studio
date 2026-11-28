@@ -196,14 +196,17 @@ class TestHTTPGatewayAndStressQC(unittest.TestCase):
             self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
             html = resp.read().decode("utf-8")
             self.assertIn("SPS AI Video Studio", html)
+            self.assertIn("/assets/sps-hero-banner.jpg", html)
+            self.assertIn("/assets/sps-studio-icon.jpg", html)
             self.assertIn("/v1/plan", html)
             self.assertIn("/v1/lint-prompt", html)
 
-        icon_req = urllib.request.Request(f"{self.base_url}/assets/sps-studio-icon.jpg", method="GET")
-        with urllib.request.urlopen(icon_req, timeout=5) as icon_resp:
-            self.assertEqual(icon_resp.status, 200)
-            self.assertEqual(icon_resp.headers.get("Content-Type"), "image/jpeg")
-            self.assertGreater(len(icon_resp.read()), 1000)
+        for asset_path in ("/assets/sps-studio-icon.jpg", "/assets/sps-hero-banner.jpg"):
+            asset_req = urllib.request.Request(f"{self.base_url}{asset_path}", method="GET")
+            with urllib.request.urlopen(asset_req, timeout=5) as asset_resp:
+                self.assertEqual(asset_resp.status, 200)
+                self.assertEqual(asset_resp.headers.get("Content-Type"), "image/jpeg")
+                self.assertGreater(len(asset_resp.read()), 1000)
 
     def test_openapi_health_auth_and_cors(self) -> None:
         code, _, health = self._req("/health", auth=False)

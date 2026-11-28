@@ -4,7 +4,7 @@
 
 <br />
 
-# 🎬 SPS AI Video Studio
+<h1><img src="docs/assets/sps-studio-icon.jpg" alt="SPS AI Video Studio Icon" width="42" height="42" align="absmiddle" /> SPS AI Video Studio</h1>
 
 ### **Independent Multi-Agent AI Video Production Platform**
 *Compatible with [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (VDN-H3) · Zero Cloud Video Fees.*

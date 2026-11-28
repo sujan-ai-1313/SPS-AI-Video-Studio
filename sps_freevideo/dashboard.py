@@ -17,6 +17,7 @@ def render_dashboard_html() -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{__brand__} v{__version__} — Interactive Studio</title>
+  <link rel="icon" type="image/jpeg" href="/assets/sps-studio-icon.jpg" />
   <style>
     :root {{
       --bg: #070b14;
@@ -178,6 +179,10 @@ def render_dashboard_html() -> str:
   </header>
 
   <main>
+    <section class="card wide" style="padding:0;overflow:hidden;">
+      <img src="/assets/sps-hero-banner.jpg" alt="{__brand__} Hero Banner" style="display:block;width:100%;max-height:260px;object-fit:cover;" />
+    </section>
+
     <section class="card">
       <h2>1. Hardware Residency Planner <span class="badge">VDN-H3</span></h2>
       <div class="row">
