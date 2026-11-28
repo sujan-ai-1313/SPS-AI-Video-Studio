@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sps-freevideo": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "sps_freevideo.cli",
+        "mcp"
+      ]
+    }
+  }
+}

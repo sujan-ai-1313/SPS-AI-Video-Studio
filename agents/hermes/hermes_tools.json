@@ -1,0 +1,343 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_status",
+        "description": "Check hardware capabilities, bridge connectivity, supported agents, and job queue status.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_gate",
+        "description": "Lock video length tier, aspect ratio, quality tier, style preset, and shot/word budgets before generation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "description": "Core video topic or story idea"
+            },
+            "length_tier": {
+              "type": "string",
+              "enum": [
+                "short",
+                "medium",
+                "long",
+                "custom"
+              ],
+              "default": "short"
+            },
+            "custom_seconds": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 600
+            },
+            "aspect": {
+              "type": "string",
+              "enum": [
+                "9:16",
+                "16:9",
+                "1:1",
+                "4:3",
+                "21:9"
+              ],
+              "default": "9:16"
+            },
+            "quality": {
+              "type": "string",
+              "enum": [
+                "light",
+                "medium",
+                "high",
+                "max"
+              ],
+              "default": "light"
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "cinematic",
+                "viral-kinetic",
+                "documentary",
+                "anime-illustrated",
+                "product-demo"
+              ],
+              "default": "cinematic"
+            },
+            "language": {
+              "type": "string",
+              "default": "English"
+            },
+            "user_confirmed": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "topic"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_plan",
+        "description": "Compute VDN-H3 50-block transformer residency, VAE residency, quantization (int8/FP8/Metal), disk streaming, and runtime estimate.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "vram_gib": {
+              "type": "number",
+              "minimum": 1,
+              "default": 16
+            },
+            "ram_gib": {
+              "type": "number",
+              "minimum": 4,
+              "default": 24
+            },
+            "backend": {
+              "type": "string",
+              "enum": [
+                "cuda",
+                "metal",
+                "cpu-preview"
+              ],
+              "default": "cuda"
+            },
+            "aspect": {
+              "type": "string",
+              "enum": [
+                "9:16",
+                "16:9",
+                "1:1",
+                "4:3",
+                "21:9"
+              ],
+              "default": "16:9"
+            },
+            "seconds": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 600,
+              "default": 10
+            },
+            "quality": {
+              "type": "string",
+              "enum": [
+                "light",
+                "medium",
+                "high",
+                "max"
+              ],
+              "default": "light"
+            },
+            "apple_silicon_gen": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 5
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_compile_prompt",
+        "description": "Compile a plain-English idea into FreeVideo's 6-section H3 screenplay format with [Shot N] cuts, dialogue tags, and automated 5-fault linting.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "cinematic",
+                "viral-kinetic",
+                "documentary",
+                "anime-illustrated",
+                "product-demo"
+              ],
+              "default": "cinematic"
+            },
+            "seconds": {
+              "type": "number",
+              "default": 15
+            },
+            "language": {
+              "type": "string",
+              "default": "English"
+            },
+            "subjects": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dialogue_lines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "topic"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_lint_prompt",
+        "description": "Audit an H3 prompt for missing sections, negation words, third-party marks, tiny text, and dialogue syntax.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_generate",
+        "description": "Run the Pre-Flight Gate, Hardware Planner, H3 Prompt Compiler, and submit a video/storyboard job.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string"
+            },
+            "length_tier": {
+              "type": "string",
+              "enum": [
+                "short",
+                "medium",
+                "long",
+                "custom"
+              ],
+              "default": "short"
+            },
+            "seconds": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 600
+            },
+            "aspect": {
+              "type": "string",
+              "enum": [
+                "9:16",
+                "16:9",
+                "1:1",
+                "4:3",
+                "21:9"
+              ],
+              "default": "9:16"
+            },
+            "quality": {
+              "type": "string",
+              "enum": [
+                "light",
+                "medium",
+                "high",
+                "max"
+              ],
+              "default": "light"
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "cinematic",
+                "viral-kinetic",
+                "documentary",
+                "anime-illustrated",
+                "product-demo"
+              ],
+              "default": "cinematic"
+            },
+            "language": {
+              "type": "string",
+              "default": "English"
+            },
+            "subjects": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dialogue_lines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "topic"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_jobs",
+        "description": "List submitted SPS/FREEVIDEO jobs, optionally filtered by status.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "sps_cancel",
+        "description": "Cancel a job by its ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_call_format": "<tool_call>"
+}

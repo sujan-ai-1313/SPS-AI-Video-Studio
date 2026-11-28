@@ -1,0 +1,35 @@
+{
+  "id": "sps-freevideo",
+  "name": "SPS/FREEVIDEO Generation using AI",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Local-first multi-agent AI video generation studio & FreeVideo VDN-H3 bridge.",
+  "entrypoint": {
+    "command": "python3",
+    "args": [
+      "-m",
+      "sps_freevideo.cli",
+      "mcp"
+    ]
+  },
+  "http_gateway": {
+    "command": "python3",
+    "args": [
+      "-m",
+      "sps_freevideo.cli",
+      "serve",
+      "--port",
+      "8787"
+    ]
+  },
+  "tools": [
+    "sps_status",
+    "sps_gate",
+    "sps_plan",
+    "sps_compile_prompt",
+    "sps_lint_prompt",
+    "sps_generate",
+    "sps_jobs",
+    "sps_cancel"
+  ]
+}

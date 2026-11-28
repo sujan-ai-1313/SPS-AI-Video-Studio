@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sps-freevideo"
+version = "1.0.0"
+description = "SPS / FREEVIDEO — Universal Multi-Agent AI Video Generation Studio & MCP/OpenAPI Bridge (Claude, Gemini, ChatGPT, Grok, Hermes, OpenClaw & more)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+  { name = "SPS (SPS/FREEVIDEO Generation using AI)" }
+]
+keywords = [
+  "ai-video", "freevideo", "minimax-h3", "mcp", "claude", "gemini",
+  "chatgpt", "grok", "hermes", "openclaw", "agents", "apple-silicon", "local-ai"
+]
+dependencies = []
+
+[project.scripts]
+sps-freevideo = "sps_freevideo.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sps_freevideo*"]

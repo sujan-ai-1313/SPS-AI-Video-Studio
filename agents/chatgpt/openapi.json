@@ -1,0 +1,378 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SPS/FREEVIDEO Generation using AI",
+    "version": "1.0.0",
+    "description": "Universal Multi-Agent AI Video Generation Studio & Hardware-Adaptive VDN-H3 Bridge. Accessible from ChatGPT, Claude, Gemini, Grok, Hermes, OpenClaw, Cursor, and Codex.",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local SPS/FREEVIDEO Gateway"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Health check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Gateway is healthy"
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "operationId": "getStudioStatus",
+        "summary": "Get hardware capabilities, bridge status, and supported agents",
+        "responses": {
+          "200": {
+            "description": "Studio status JSON"
+          }
+        }
+      }
+    },
+    "/v1/gate": {
+      "post": {
+        "operationId": "runDecisionGate",
+        "summary": "Lock pre-flight video length, aspect ratio, quality tier, and style preset",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "topic"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string"
+                  },
+                  "length_tier": {
+                    "type": "string",
+                    "enum": [
+                      "short",
+                      "medium",
+                      "long",
+                      "custom"
+                    ]
+                  },
+                  "custom_seconds": {
+                    "type": "number"
+                  },
+                  "aspect": {
+                    "type": "string",
+                    "enum": [
+                      "9:16",
+                      "16:9",
+                      "1:1",
+                      "4:3",
+                      "21:9"
+                    ]
+                  },
+                  "quality": {
+                    "type": "string",
+                    "enum": [
+                      "light",
+                      "medium",
+                      "high",
+                      "max"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "cinematic",
+                      "viral-kinetic",
+                      "documentary",
+                      "anime-illustrated",
+                      "product-demo"
+                    ]
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "user_confirmed": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Locked GateDecision JSON"
+          }
+        }
+      }
+    },
+    "/v1/plan": {
+      "post": {
+        "operationId": "planHardwareExecution",
+        "summary": "Compute VDN-H3 50-block VRAM/RAM residency and runtime forecast",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vram_gib": {
+                    "type": "number",
+                    "default": 16
+                  },
+                  "ram_gib": {
+                    "type": "number",
+                    "default": 24
+                  },
+                  "backend": {
+                    "type": "string",
+                    "enum": [
+                      "cuda",
+                      "metal",
+                      "cpu-preview"
+                    ]
+                  },
+                  "aspect": {
+                    "type": "string"
+                  },
+                  "seconds": {
+                    "type": "number"
+                  },
+                  "quality": {
+                    "type": "string"
+                  },
+                  "apple_silicon_gen": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Hardware ExecutionPlan JSON"
+          }
+        }
+      }
+    },
+    "/v1/compile-prompt": {
+      "post": {
+        "operationId": "compileH3Prompt",
+        "summary": "Compile an idea into a 6-section H3 screenplay and run 5-fault linting",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "topic"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string"
+                  },
+                  "style": {
+                    "type": "string"
+                  },
+                  "seconds": {
+                    "type": "number"
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "subjects": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dialogue_lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compiled H3 prompt and lint report"
+          }
+        }
+      }
+    },
+    "/v1/lint-prompt": {
+      "post": {
+        "operationId": "lintH3Prompt",
+        "summary": "Lint an H3 prompt against structure and 5 known generation faults",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "prompt"
+                ],
+                "properties": {
+                  "prompt": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "LintReport JSON"
+          }
+        }
+      }
+    },
+    "/v1/jobs": {
+      "get": {
+        "operationId": "listJobs",
+        "summary": "List submitted video/storyboard jobs",
+        "responses": {
+          "200": {
+            "description": "List of JobRecord objects"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createVideoJob",
+        "summary": "Submit a video/storyboard generation job",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "topic"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string"
+                  },
+                  "length_tier": {
+                    "type": "string"
+                  },
+                  "seconds": {
+                    "type": "number"
+                  },
+                  "aspect": {
+                    "type": "string"
+                  },
+                  "quality": {
+                    "type": "string"
+                  },
+                  "style": {
+                    "type": "string"
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "subjects": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dialogue_lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created JobRecord"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}": {
+      "get": {
+        "operationId": "getJob",
+        "summary": "Get a job by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JobRecord"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}/cancel": {
+      "post": {
+        "operationId": "cancelJob",
+        "summary": "Cancel a job by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancelled JobRecord"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    }
+  }
+}
