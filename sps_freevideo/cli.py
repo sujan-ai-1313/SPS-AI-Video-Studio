@@ -67,6 +67,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--quality", default="light")
     p_gen.add_argument("--style", default="cinematic")
     p_gen.add_argument("--language", default="English")
+    p_gen.add_argument("--accept-minimax-license", action="store_true", help="Explicitly accept LICENSE-MINIMAX-H3.txt terms")
+    p_gen.add_argument("--territory", default=None, help="Optional ISO country/region code for territorial check")
+    p_gen.add_argument("--require-model-license", action="store_true", help="Require MiniMax H3 license acceptance even in standalone mode")
 
     sub.add_parser("jobs", parents=[common], help="List submitted jobs")
     p_cancel = sub.add_parser("cancel", parents=[common], help="Cancel a job by ID")
@@ -144,6 +147,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             quality=args.quality,
             style=args.style,
             language=args.language,
+            accept_minimax_license=args.accept_minimax_license,
+            territory=args.territory,
+            require_model_license=args.require_model_license,
         )
         print(json.dumps(rec.to_dict(), indent=2))
         return 0

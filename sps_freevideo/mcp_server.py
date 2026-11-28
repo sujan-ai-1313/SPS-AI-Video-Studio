@@ -15,6 +15,7 @@ import threading
 from typing import Any, TextIO
 
 from . import __brand__, __version__
+from .compliance import ComplianceError
 from .engine import StudioEngine
 from .gate import build_gate_decision
 from .planner import plan_execution
@@ -129,6 +130,9 @@ def tool_definitions() -> list[dict[str, Any]]:
                     "language": {"type": "string", "default": "English"},
                     "subjects": {"type": "array", "items": {"type": "string"}},
                     "dialogue_lines": {"type": "array", "items": {"type": "string"}},
+                    "accept_minimax_license": {"type": "boolean", "default": False},
+                    "territory": {"type": "string"},
+                    "require_model_license": {"type": "boolean", "default": False},
                 },
                 "required": ["topic"],
                 "additionalProperties": False,
@@ -196,6 +200,8 @@ class MCPServer:
         try:
             result = self.dispatch(method, params)
             return {"jsonrpc": "2.0", "id": identity, "result": result}
+        except ComplianceError as exc:
+            return {"jsonrpc": "2.0", "id": identity, "error": {"code": -32045, "message": exc.message, "data": exc.to_dict()}}
         except KeyError as exc:
             return {"jsonrpc": "2.0", "id": identity, "error": {"code": -32601, "message": str(exc)}}
         except ValueError as exc:

@@ -313,6 +313,19 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "accept_minimax_license": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Explicitly accept LICENSE-MINIMAX-H3.txt terms"
+                  },
+                  "territory": {
+                    "type": "string",
+                    "description": "Optional ISO country/region code for territorial eligibility check"
+                  },
+                  "require_model_license": {
+                    "type": "boolean",
+                    "default": false
                   }
                 }
               }

@@ -294,6 +294,17 @@
               "items": {
                 "type": "string"
               }
+            },
+            "accept_minimax_license": {
+              "type": "boolean",
+              "default": false
+            },
+            "territory": {
+              "type": "string"
+            },
+            "require_model_license": {
+              "type": "boolean",
+              "default": false
             }
           },
           "required": [

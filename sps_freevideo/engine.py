@@ -23,6 +23,12 @@ from pathlib import Path
 from typing import Any
 
 from . import __brand__, __version__
+from .compliance import (
+    MINIMAX_MODEL_NAME,
+    compliance_metadata,
+    enforce_minimax_acceptance,
+    enforce_prompt_safety,
+)
 from .gate import build_gate_decision
 from .planner import detect_hardware, plan_execution
 from .prompt_compiler import compile_h3_prompt, lint_h3_prompt
@@ -119,11 +125,14 @@ class StudioEngine:
         with self._lock:
             job_count = len(self._jobs)
             active_count = sum(1 for j in self._jobs.values() if j.status in ("queued", "running"))
+        mode = "freevideo-bridge" if bridge_state.get("connected") else "standalone-storyboard"
         return {
             "brand": __brand__,
             "version": __version__,
             "ready": True,
-            "mode": "freevideo-bridge" if bridge_state.get("connected") else "standalone-storyboard",
+            "mode": mode,
+            "model_identification": MINIMAX_MODEL_NAME,
+            "compliance": compliance_metadata(mode=mode, user_license_accepted=False),
             "hardware": asdict(self.hardware),
             "bridge": bridge_state,
             "jobs": {"total": job_count, "active": active_count},
@@ -150,7 +159,17 @@ class StudioEngine:
         ram_gib: float | None = None,
         backend: str | None = None,
         output_subdir: str = "",
+        accept_minimax_license: bool = False,
+        territory: str | None = None,
+        require_model_license: bool = False,
     ) -> JobRecord:
+        combined_text = " ".join([topic, *(subjects or []), *(dialogue_lines or [])])
+        safety_res = enforce_prompt_safety(combined_text)
+
+        live_mode = self.bridge.is_configured()
+        if live_mode or require_model_license or territory is not None:
+            enforce_minimax_acceptance(accepted=accept_minimax_license, territory=territory)
+
         gate = build_gate_decision(
             topic=topic,
             length_tier=length_tier,
@@ -186,10 +205,11 @@ class StudioEngine:
         out_dir = safe_resolve_output_dir(self.workspace, output_subdir)
         artifact_path = out_dir / f"{job_id}_storyboard.json"
 
+        mode = "freevideo-bridge" if live_mode else "standalone-storyboard"
         record = JobRecord(
             id=job_id,
             status="completed",
-            mode="standalone-storyboard",
+            mode=mode,
             topic=gate.topic,
             created_at=now,
             updated_at=now,
@@ -197,7 +217,13 @@ class StudioEngine:
             plan=plan.to_dict(),
             compiled_prompt=compiled.to_dict(),
             output_path=str(artifact_path),
-            metadata={"brand": __brand__, "version": __version__},
+            metadata={
+                "brand": __brand__,
+                "version": __version__,
+                "model_identification": MINIMAX_MODEL_NAME,
+                "compliance": compliance_metadata(mode=mode, user_license_accepted=accept_minimax_license),
+                "safety": safety_res.to_dict(),
+            },
         )
         artifact_path.write_text(json.dumps(record.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
 

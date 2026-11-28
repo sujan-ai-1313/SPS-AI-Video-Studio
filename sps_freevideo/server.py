@@ -26,6 +26,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from . import __brand__, __version__
+from .compliance import ComplianceError
 from .engine import StudioEngine
 from .gate import build_gate_decision
 from .planner import plan_execution
@@ -206,6 +207,9 @@ def build_openapi_spec(server_url: str = "http://127.0.0.1:8787") -> dict[str, A
                                         "language": {"type": "string"},
                                         "subjects": {"type": "array", "items": {"type": "string"}},
                                         "dialogue_lines": {"type": "array", "items": {"type": "string"}},
+                                        "accept_minimax_license": {"type": "boolean", "default": False, "description": "Explicitly accept LICENSE-MINIMAX-H3.txt terms"},
+                                        "territory": {"type": "string", "description": "Optional ISO country/region code for territorial eligibility check"},
+                                        "require_model_license": {"type": "boolean", "default": False},
                                     },
                                 }
                             }
@@ -378,6 +382,8 @@ def make_handler(engine: StudioEngine, token: str | None, server_url: str):
                     self._send_json(HTTPStatus.OK, rec.to_dict())
                     return
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "route_not_found", "path": path})
+            except ComplianceError as exc:
+                self._send_json(HTTPStatus.UNAVAILABLE_FOR_LEGAL_REASONS, exc.to_dict())
             except KeyError as exc:
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "message": str(exc)})
             except (TypeError, ValueError) as exc:

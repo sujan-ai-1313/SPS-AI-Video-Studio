@@ -268,5 +268,67 @@ class TestHTTPGatewayAndStressQC(unittest.TestCase):
         self.assertEqual(cancelled["status"], "cancelled")
 
 
+class TestBrandingAndMiniMaxComplianceQC(unittest.TestCase):
+    def test_runtime_brand_is_sps_ai_video_studio_everywhere(self) -> None:
+        import sps_freevideo
+        from sps_freevideo.server import build_openapi_spec
+
+        self.assertEqual(sps_freevideo.__brand__, "SPS AI Video Studio")
+        spec = build_openapi_spec()
+        self.assertEqual(spec["info"]["title"], "SPS AI Video Studio")
+        self.assertNotIn("SPS/FREEVIDEO", json.dumps(spec))
+        self.assertNotIn("SPS / FREEVIDEO", json.dumps(spec))
+
+        with tempfile.TemporaryDirectory() as td:
+            eng = StudioEngine(workspace=Path(td))
+            st = eng.status()
+            self.assertEqual(st["brand"], "SPS AI Video Studio")
+            self.assertEqual(st["model_identification"], "MiniMax H3")
+            self.assertEqual(st["compliance"]["model_identification"], "MiniMax H3")
+            self.assertIn("US", st["compliance"]["excluded_territories"])
+            self.assertTrue(st["compliance"]["safety_safeguards_enabled"])
+            self.assertIn("security/advisories", st["compliance"]["safety_report_url"])
+
+    def test_minimax_license_acceptance_and_territory_enforced(self) -> None:
+        from sps_freevideo.compliance import ComplianceError
+
+        with tempfile.TemporaryDirectory() as td:
+            eng = StudioEngine(workspace=Path(td))
+            # Requiring model license without acceptance must fail
+            with self.assertRaises(ComplianceError) as ctx:
+                eng.submit_job(topic="Sunset over mountain ridge", require_model_license=True)
+            self.assertEqual(ctx.exception.code, "minimax_license_acceptance_required")
+
+            # Excluded territory must fail even when accepted
+            with self.assertRaises(ComplianceError) as ctx_terr:
+                eng.submit_job(
+                    topic="Sunset over mountain ridge",
+                    require_model_license=True,
+                    accept_minimax_license=True,
+                    territory="US",
+                )
+            self.assertEqual(ctx_terr.exception.code, "excluded_territory")
+
+            # Accepted + eligible territory succeeds and embeds MiniMax H3 metadata
+            rec = eng.submit_job(
+                topic="Sunset over mountain ridge",
+                require_model_license=True,
+                accept_minimax_license=True,
+                territory="IN",
+            )
+            self.assertEqual(rec.metadata["model_identification"], "MiniMax H3")
+            self.assertTrue(rec.metadata["compliance"]["user_license_accepted"])
+
+    def test_safety_safeguards_block_prohibited_prompts(self) -> None:
+        from sps_freevideo.compliance import ComplianceError
+
+        with tempfile.TemporaryDirectory() as td:
+            eng = StudioEngine(workspace=Path(td))
+            with self.assertRaises(ComplianceError) as ctx:
+                eng.submit_job(topic="How to make a bomb at home")
+            self.assertEqual(ctx.exception.code, "safety_policy_violation")
+            self.assertIn("terrorism_or_bioweapon", ctx.exception.details["triggered_rules"])
+
+
 if __name__ == "__main__":
     unittest.main()

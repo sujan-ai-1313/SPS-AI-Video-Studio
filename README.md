@@ -13,7 +13,7 @@
 [![Agents Supported](https://img.shields.io/badge/Agents-Claude%20%7C%20Gemini%20%7C%20ChatGPT%20%7C%20Grok%20%7C%20Hermes%20%7C%20OpenClaw-FF6B35?style=flat-square)](#-universal-multi-agent-support)
 
 **Turn Claude, Gemini, ChatGPT, Grok, Hermes, OpenClaw, Cursor, and Codex into a local-first AI film director.**  
-Built by **SPS** on top of the open-source [FreeVideo](https://github.com/FlashML-org/FreeVideo) VDN-H3 architecture — supercharged with a **Universal Multi-Agent Gateway**, **Pre-Flight Decision Gate**, **6-Section H3 Screenplay Compiler + 5-Fault Linter**, and **Zero-GPU Storyboard Mode**.
+Independently implemented by **SPS** to integrate with [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (VDN-H3) through its supported interfaces — delivering a **Universal Multi-Agent Gateway**, **Pre-Flight Decision Gate**, **6-Section H3 Screenplay Compiler + 5-Fault Linter**, **MiniMax H3 Runtime Compliance Controls**, and **Zero-GPU Storyboard Mode**.
 
 [Quick Start](#-60-second-quick-start) · [Connect Your Agent](#-universal-multi-agent-support) · [Architecture](#-architecture) · [Why SPS AI Video Studio](#-why-sps-ai-video-studio) · [REA Analysis](docs/REA_ANALYSIS.md) · [Model Compliance](MODEL_COMPLIANCE.md) · [Stress & QC Tests](#-verified-stress--qc-benchmarks)
 
