@@ -44,7 +44,7 @@ Most local AI video engines lock you into one UI, one GPU, or one coding assista
 ## ⚡ 60-Second Quick Start
 
 ```bash
-git clone <your-repo-url> SPS-AI-Video-Studio
+git clone https://github.com/sujan-ai-1313/SPS-AI-Video-Studio.git
 cd SPS-AI-Video-Studio
 
 # 1. Check local hardware & agent readiness
