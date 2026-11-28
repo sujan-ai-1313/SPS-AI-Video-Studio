@@ -1,8 +1,9 @@
 <div align="center">
 
-# 🎬 SPS / FREEVIDEO — Generation using AI
+# 🎬 SPS AI Video Studio (`SPS-AI-Video-Studio`)
 
 ### **One Local AI Video Studio. Every AI Agent. Zero Cloud Video Fees.**
+*An independent SPS multi-agent studio & bridge for [FreeVideo](https://github.com/FlashML-org/FreeVideo) (VDN-H3).*
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
@@ -43,8 +44,8 @@ Most local AI video engines lock you into one UI, one GPU, or one coding assista
 ## ⚡ 60-Second Quick Start
 
 ```bash
-git clone <your-repo-url> SPS-FREEVIDEO-AI
-cd SPS-FREEVIDEO-AI
+git clone <your-repo-url> SPS-AI-Video-Studio
+cd SPS-AI-Video-Studio
 
 # 1. Check local hardware & agent readiness
 python3 -m sps_freevideo.cli status
