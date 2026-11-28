@@ -15,7 +15,7 @@
 **Turn Claude, Gemini, ChatGPT, Grok, Hermes, OpenClaw, Cursor, and Codex into a local-first AI film director.**  
 Independently implemented by **SPS** to integrate with [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) (VDN-H3) through its supported interfaces — delivering a **Universal Multi-Agent Gateway**, **Pre-Flight Decision Gate**, **6-Section H3 Screenplay Compiler + 5-Fault Linter**, **MiniMax H3 Runtime Compliance Controls**, and **Zero-GPU Storyboard Mode**.
 
-[Quick Start](#-60-second-quick-start) · [Connect Your Agent](#-universal-multi-agent-support) · [Architecture](#-architecture) · [Why SPS AI Video Studio](#-why-sps-ai-video-studio) · [REA Analysis](docs/REA_ANALYSIS.md) · [Model Compliance](MODEL_COMPLIANCE.md) · [Stress & QC Tests](#-verified-stress--qc-benchmarks)
+[Quick Start](#-60-second-quick-start) · [Colab & Kaggle](#-cloud-notebooks-google-colab-ai-pro--free-kaggle) · [Connect Your Agent](#-universal-multi-agent-support) · [Architecture](#-architecture) · [Why SPS AI Video Studio](#-why-sps-ai-video-studio) · [REA Analysis](docs/REA_ANALYSIS.md) · [Model Compliance](MODEL_COMPLIANCE.md) · [Stress & QC Tests](#-verified-stress--qc-benchmarks)
 
 </div>
 
@@ -63,6 +63,27 @@ python3 -m sps_freevideo.cli install-agents --all --out ./agents
 ```
 
 > **Live GPU Mode:** Have [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) running locally? Set `FREEVIDEO_URL=http://127.0.0.1:8188` and `FREEVIDEO_TOKEN_FILE=/path/to/FreeVideo/agent/token` — **SPS AI Video Studio** automatically detects and bridges to your live VDN-H3 GPU! *(Note: MiniMax H3 generation is governed by [`LICENSE-MINIMAX-H3.txt`](LICENSE-MINIMAX-H3.txt) — see [`MODEL_COMPLIANCE.md`](MODEL_COMPLIANCE.md).)*
+
+---
+
+## ☁️ Cloud Notebooks (Google Colab AI Pro & Free Kaggle)
+
+Don't have a local GPU? Run **SPS AI Video Studio** directly in **Google Colab (AI Pro — L4 24 GB / A100 40–80 GB)** or **Free Kaggle Notebooks** with an instant HTTPS OpenAPI 3.1 tunnel for ChatGPT, Grok, Hermes, and OpenClaw:
+
+| Platform | Plan | GPU | SPS Studio (Gate, Planner, Compiler, Gateway) | Live VDN-H3 Bridge |
+|---|---|---|:---:|:---:|
+| **Google Colab** | **AI Pro / Pro+** | L4 (24 GB, SM 8.9) · A100 (40/80 GB, SM 8.0) | ✅ Full | ✅ Supported (SM ≥ 8.0) |
+| **Kaggle** | **Free (30 hrs/wk)** | CPU / T4 ×2 (SM 7.5) | ✅ Full | ❌ T4 is SM < 8.0 (Storyboard/Gateway mode) |
+
+```python
+# Paste into a Google Colab (L4/A100) or Free Kaggle cell:
+!git clone https://github.com/sujan-ai-1313/SPS-AI-Video-Studio.git
+%cd SPS-AI-Video-Studio
+!python3 -m sps_freevideo.cli status
+!python3 -m sps_freevideo.cli generate "Neon rain over Tokyo" --aspect 9:16 --style viral-kinetic --seconds 15
+```
+
+👉 **Full step-by-step cells, Cloudflare HTTPS tunnel config for ChatGPT/Grok/Hermes/OpenClaw, and Drive persistence:** [**`docs/COLAB_AND_KAGGLE.md`**](docs/COLAB_AND_KAGGLE.md)
 
 ---
 
